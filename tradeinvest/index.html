@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TradeInvest — криптобиржа</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Фон -->
+<div class="bg-aurora"></div>
+<div class="bg-grid"></div>
+
+<!-- Шапка -->
+<header class="site-header">
+  <div class="logo" id="logoHome">Trade<span>Invest</span></div>
+  <nav class="nav" id="mainNav">
+    <a href="#" data-view="markets">Рынки</a>
+    <a href="#" data-view="trade">Торговля</a>
+    <a href="#" data-view="wallet">Кошелёк</a>
+    <a href="#" data-view="traders">Топ трейдеров</a>
+    <a href="#" data-view="history">История</a>
+    <a href="#" data-view="contacts">Контакты</a>
+  </nav>
+  <div class="header-right">
+    <div class="balance-chip clickable" id="balanceChip" title="Открыть счета">
+      <span class="chip-label" id="chipLabel">Демо баланс</span>
+      <span class="chip-val" id="headerBalance">$10,000.00</span>
+      <span class="chip-caret">▾</span>
+    </div>
+    <button class="btn-ghost" id="supportBtn">Поддержка</button>
+    <button class="btn-primary" id="authBtn">Войти</button>
+  </div>
+  <button class="burger" id="burger">☰</button>
+</header>
+
+<!-- Мобильное меню -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#" data-view="markets">Рынки</a>
+  <a href="#" data-view="trade">Торговля</a>
+  <a href="#" data-view="wallet">Кошелёк</a>
+  <a href="#" data-view="traders">Топ трейдеров</a>
+  <a href="#" data-view="history">История</a>
+  <a href="#" data-view="contacts">Контакты</a>
+  <button class="btn-primary" id="authBtnMobile">Войти</button>
+</div>
+
+<!-- ===== ГЛАВНЫЙ ЭКРАН / РЫНКИ ===== -->
+<section class="view active" id="view-markets">
+  <div class="hero">
+    <div class="hero-text">
+      <h1>Торгуй криптой <span>с умом</span></h1>
+      <p class="sub">Реальные цены, живые свечи TradingView и демо-счёт — всё в одном месте.</p>
+      <div class="hero-actions">
+        <button class="btn-primary big" data-view="trade" data-nav>Начать торговлю</button>
+        <button class="btn-ghost big" id="supportBtnHero">Поддержка</button>
+      </div>
+      <div class="stat-row" id="marketStats"></div>
+    </div>
+    <div class="hero-card">
+      <div class="ticker-card" id="heroTicker">
+        <div class="ticker-head"><span id="heroSym">BTC/USDT</span><span class="ticker-change" id="heroChange">+0.00%</span></div>
+        <div class="ticker-price" id="heroPrice">$0.00</div>
+        <div class="ticker-spark" id="heroSpark"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <h2>Рынки в реальном времени</h2>
+    <p>Данные цен обновляются каждые 30 секунд через публичный API CoinGecko.</p>
+  </div>
+  <div class="market-table">
+    <div class="market-row market-thead">
+      <span>Актив</span><span>Цена</span><span>24ч</span><span>График</span><span></span>
+    </div>
+    <div id="marketList"></div>
+  </div>
+</section>
+
+<!-- ===== ТОРГОВЛЯ ===== -->
+<section class="view" id="view-trade">
+  <div class="trade-layout">
+    <div class="trade-main">
+      <div class="trade-topbar">
+        <select id="symbolSelect" class="symbol-select"></select>
+        <div class="trade-price">
+          <span id="tradePrice">$0.00</span>
+          <span class="trade-change" id="tradeChange">+0.00%</span>
+        </div>
+      </div>
+      <div class="chart-box">
+        <div class="chart-tabs">
+          <button class="ctab active" data-tf="15">15m</button>
+          <button class="ctab" data-tf="60">1H</button>
+          <button class="ctab" data-tf="240">4H</button>
+          <button class="ctab" data-tf="D">1D</button>
+        </div>
+        <div id="tvChart"></div>
+      </div>
+    </div>
+
+    <aside class="trade-side">
+      <div class="side-card">
+        <h3>Новая сделка</h3>
+        <div class="seg">
+          <button class="seg-btn buy active" id="sideBuy">Купить</button>
+          <button class="seg-btn sell" id="sideSell">Продать</button>
+        </div>
+        <label class="field">
+          <span>Сумма (USDT)</span>
+          <input type="number" id="orderAmount" value="100" min="1" step="1">
+        </label>
+        <div class="quick-amts">
+          <button data-amt="50">50</button>
+          <button data-amt="100">100</button>
+          <button data-amt="500">500</button>
+          <button data-amt="max">Max</button>
+        </div>
+        <div class="order-info">
+          <div><span>Получите</span><b id="orderReceive">0</b></div>
+          <div><span>Цена</span><b id="orderPrice">$0.00</b></div>
+        </div>
+        <button class="btn-primary full" id="placeOrder">Разместить ордер</button>
+      </div>
+      <div class="side-card">
+        <h3>Мои позиции</h3>
+        <div id="positionsList" class="positions"><p class="empty">Нет открытых позиций</p></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ===== КОШЕЛЁК ===== -->
+<section class="view" id="view-wallet">
+  <div class="section-head">
+    <h2>Демо кошелёк</h2>
+    <p>Все операции проходят в демо-режиме. Пополните счёт виртуальными средствами и торгуйте без риска.</p>
+  </div>
+  <div class="wallet-top">
+    <div class="wallet-balance">
+      <span class="wb-label">Общий баланс</span>
+      <div class="wb-amount" id="walletBalance">$10,000.00</div>
+      <div class="wb-sub" id="walletEquity">Эквити: $10,000.00</div>
+    </div>
+      <div class="wallet-actions">
+        <button class="btn-primary" id="profileBtn">Профиль</button>
+        <button class="btn-primary" id="depositBtn">Пополнить</button>
+        <button class="btn-ghost" id="withdrawBtn">Вывести</button>
+      </div>
+  </div>
+  <div class="wallet-assets" id="walletAssets"></div>
+</section>
+
+<!-- ===== ТОП ТРЕЙДЕРОВ ===== -->
+<section class="view" id="view-traders">
+  <div class="section-head">
+    <h2>Топ лучших трейдеров</h2>
+    <p>Рейтинг демо-трейдеров платформы по доходности за 30 дней.</p>
+  </div>
+  <div class="traders-table">
+    <div class="trader-row trader-thead">
+      <span>#</span><span>Трейдер</span><span>PNL 30д</span><span>Win</span><span>Сделок</span><span>Стиль</span>
+    </div>
+    <div id="tradersList"></div>
+  </div>
+</section>
+
+<!-- ===== ИСТОРИЯ ===== -->
+<section class="view" id="view-history">
+  <div class="section-head">
+    <h2>История транзакций</h2>
+    <p>Все ваши депозиты, выводы и сделки в одном месте.</p>
+  </div>
+  <div class="history-filters">
+    <button class="hfilter active" data-f="all">Все</button>
+    <button class="hfilter" data-f="deposit">Пополнения</button>
+    <button class="hfilter" data-f="withdraw">Выводы</button>
+    <button class="hfilter" data-f="trade">Сделки</button>
+  </div>
+  <div class="history-table">
+    <div class="history-row history-thead">
+      <span>Дата</span><span>Тип</span><span>Детали</span><span>Сумма</span>
+    </div>
+    <div id="historyList"><p class="empty">Пока нет транзакций</p></div>
+  </div>
+</section>
+
+<!-- ===== КОНТАКТЫ ===== -->
+<section class="view" id="view-contacts">
+  <div class="section-head">
+    <h2>Связаться с нами</h2>
+    <p>Есть вопросы по платформе? Мы на связи 24/7.</p>
+  </div>
+  <div class="contacts-layout">
+    <div class="contact-info">
+      <div class="contact-row"><span>Поддержка</span><a href="#" id="supportChat">Открыть чат</a></div>
+      <div class="contact-row"><span>Почта</span><a href="mailto:support@tradeinvest.io">support@tradeinvest.io</a></div>
+      <div class="contact-row"><span>Telegram</span><a href="#" id="tgLink">@tradeinvest_official</a></div>
+      <div class="contact-row"><span>Сайт</span><a href="#" id="siteLink">tradeinvest.io</a></div>
+    </div>
+    <form class="contact-form" id="contactForm">
+      <label>Имя<input type="text" id="cName" required></label>
+      <label>Email<input type="email" id="cEmail" required></label>
+      <label>Сообщение<textarea id="cMsg" rows="4" required></textarea></label>
+      <button type="submit" class="btn-primary">Отправить</button>
+      <p class="form-note" id="contactNote"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ===== МОДАЛКИ ===== -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal">
+    <button class="modal-close" data-close>✕</button>
+    <div class="modal-tabs">
+      <button class="mtab active" id="tabLogin">Вход</button>
+      <button class="mtab" id="tabReg">Регистрация</button>
+    </div>
+    <form id="loginForm" class="auth-form">
+      <label>Email<input type="email" id="loginEmail" required></label>
+      <label>Пароль<input type="password" id="loginPass" required></label>
+      <button type="submit" class="btn-primary full">Войти</button>
+    </form>
+    <form id="regForm" class="auth-form hidden">
+      <label>Имя<input type="text" id="regName" required></label>
+      <label>Email<input type="email" id="regEmail" required></label>
+      <label>Пароль<input type="password" id="regPass" required></label>
+      <button type="submit" class="btn-primary full">Создать аккаунт</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay" id="moneyModal">
+  <div class="modal">
+    <button class="modal-close" data-close>✕</button>
+    <h3 id="moneyTitle">Пополнение счёта</h3>
+    <p class="modal-sub" id="moneySub">Демо-режим: средства виртуальные.</p>
+    <label class="field"><span>Сумма (USDT)</span><input type="number" id="moneyAmount" value="1000" min="1"></label>
+    <label class="field" id="walletAddrField" style="display:none">
+      <span>Адрес крипто-кошелька</span>
+      <input type="text" id="withdrawAddress" placeholder="0x... или Tron/BNB адрес">
+    </label>
+    <label class="field" id="networkField" style="display:none">
+      <span>Сеть</span>
+      <select id="withdrawNetwork">
+        <option>TRC-20 (Tron)</option>
+        <option>ERC-20 (Ethereum)</option>
+        <option>BEP-20 (BNB Chain)</option>
+      </select>
+    </label>
+    <div class="quick-amts">
+      <button data-mamt="500">500</button>
+      <button data-mamt="1000">1000</button>
+      <button data-mamt="5000">5000</button>
+    </div>
+    <button class="btn-primary full" id="moneyConfirm">Подтвердить</button>
+  </div>
+</div>
+
+<!-- ===== МЕНЮ СЧЕТОВ ===== -->
+<div class="modal-overlay" id="accountsModal">
+  <div class="modal">
+    <button class="modal-close" data-close>✕</button>
+    <h3>Мои счета</h3>
+    <p class="modal-sub">Выберите активный счёт. Пополнение реального счёта имитирует оплату с крипто-кошелька.</p>
+    <div class="account-list" id="accountList"></div>
+  </div>
+</div>
+
+<!-- ===== ПОПОЛНЕНИЕ РЕАЛЬНОГО СЧЁТА (КРИПТО) ===== -->
+<div class="modal-overlay" id="cryptoDepositModal">
+  <div class="modal">
+    <button class="modal-close" data-close>✕</button>
+    <h3>Пополнение реального счёта</h3>
+    <p class="modal-sub">Имитация оплаты с крипто-кошелька (демо интерфейс, реальные средства не списываются).</p>
+    <label class="field"><span>Валюта оплаты</span>
+      <select id="depCoin">
+        <option value="USDT">USDT (TRC-20)</option>
+        <option value="USDT">USDT (ERC-20)</option>
+        <option value="BTC">Bitcoin (BTC)</option>
+        <option value="ETH">Ethereum (ETH)</option>
+        <option value="BNB">BNB (BEP-20)</option>
+      </select>
+    </label>
+    <label class="field"><span>Сумма (USDT эквивалент)</span>
+      <input type="number" id="depAmount" value="1000" min="1">
+    </label>
+    <div class="dep-addr">
+      <span class="dep-addr-label">Адрес для оплаты</span>
+      <code id="depAddr">...</code>
+      <button class="dep-copy" id="depCopy">Копировать</button>
+    </div>
+    <button class="btn-primary full" id="depConfirm">Оплатил, подтвердить</button>
+    <p class="form-note" id="depNote"></p>
+  </div>
+</div>
+
+<!-- ===== ЧАТ ПОДДЕРЖКИ ===== -->
+<div class="support-panel" id="supportPanel">
+  <div class="support-head">
+    <div class="support-title">Поддержка TradeInvest</div>
+    <button class="support-close" id="supportClose">✕</button>
+  </div>
+  <div class="support-messages" id="supportMessages">
+    <div class="support-msg bot">Здравствуйте! Это служба поддержки TradeInvest. Опишите ваш вопрос — мы на связи.</div>
+  </div>
+  <div class="support-suggest" id="supportSuggest"></div>
+  <form class="support-input" id="supportForm">
+    <input type="text" id="supportInput" placeholder="Ваше сообщение..." autocomplete="off">
+    <button type="submit">Отправить</button>
+  </form>
+</div>
+
+<!-- ===== ПРОФИЛЬ ===== -->
+<div class="modal-overlay" id="profileModal">
+  <div class="modal">
+    <button class="modal-close" data-close>✕</button>
+    <h3>Профиль</h3>
+    <div class="profile-top">
+      <div class="avatar-edit" id="avatarEdit">
+        <img id="avatarImg" alt="avatar">
+        <button type="button" class="avatar-change" id="avatarChange">Сменить</button>
+      </div>
+      <div class="profile-fields">
+        <label class="field"><span>Имя</span><input type="text" id="profileName"></label>
+        <label class="field"><span>Email</span><input type="text" id="profileEmail" disabled></label>
+      </div>
+    </div>
+    <label class="field"><span>Крипто-кошелёк для вывода (USDT)</span>
+      <input type="text" id="profileWallet" placeholder="0x... или Tron/BNB адрес"></label>
+    <label class="field"><span>Сеть вывода</span>
+      <select id="profileNetwork">
+        <option>TRC-20 (Tron)</option>
+        <option>ERC-20 (Ethereum)</option>
+        <option>BEP-20 (BNB Chain)</option>
+      </select></label>
+    <button class="btn-primary full" id="profileSave">Сохранить</button>
+    <p class="form-note" id="profileNote"></p>
+    <input type="file" id="avatarFile" accept="image/*" hidden>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="logo small">Trade<span>Invest</span></div>
+  <p>© 2026 TradeInvest. Демо-платформа. Торговля на реальные средства не производится.</p>
+</footer>
+
+<script src="https://s3.tradingview.com/tv.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
