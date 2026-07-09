@@ -6,18 +6,6 @@
 
 ---
 
-## 📸 Скриншоты
-
-> Добавьте сюда изображения проекта.
-
-```
-/screenshots/home.png
-/screenshots/trade.png
-/screenshots/wallet.png
-```
-
----
-
 ## ✨ Возможности
 
 - 📈 Просмотр рынка криптовалют
